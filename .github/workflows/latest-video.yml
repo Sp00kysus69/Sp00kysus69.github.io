@@ -35,6 +35,5 @@ jobs:
           git add index.html
           git commit -m "Auto-update latest video"
 
-          # Pick up anything pushed since checkout, then push.
           git pull --rebase origin main
           git push

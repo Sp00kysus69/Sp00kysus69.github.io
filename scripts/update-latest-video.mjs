@@ -1,13 +1,3 @@
-// Keeps the "Latest video" embed on the site pointing at the newest upload.
-//
-// Runs inside GitHub Actions (see .github/workflows/latest-video.yml).
-// Reads the channel's public RSS feed, then rewrites the YouTube video ID
-// in the built index.html -- no API key, no account, no billing.
-//
-// Note: index.source.html is gitignored, so it is not available in CI.
-// This script edits index.html directly. Rebuilding locally from source
-// will reset the ID until the next scheduled run.
-
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const CHANNEL_ID = 'UCfj4ixkaQO5jRdI8pwAPQnQ';

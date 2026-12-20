@@ -4,13 +4,24 @@ const CHANNEL_ID = 'UCfj4ixkaQO5jRdI8pwAPQnQ';
 const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
 const TARGET = 'index.html';
 
-const res = await fetch(FEED_URL);
-if (!res.ok) {
-    console.error(`Feed request failed: ${res.status} ${res.statusText}`);
+async function fetchFeed() {
+    let lastError;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+            const res = await fetch(FEED_URL);
+            if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+            return await res.text();
+        } catch (err) {
+            lastError = err;
+            console.error(`Feed attempt ${attempt} failed: ${err.message}`);
+            if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 3000));
+        }
+    }
+    console.error(`Feed request failed after 3 attempts: ${lastError.message}`);
     process.exit(1);
 }
 
-const xml = await res.text();
+const xml = await fetchFeed();
 const entry = xml.match(/<entry>([\s\S]*?)<\/entry>/)?.[1];
 
 if (!entry) {

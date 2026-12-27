@@ -20,6 +20,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Point the embed at the newest upload
+        continue-on-error: true
         run: node scripts/update-latest-video.mjs
 
       - name: Commit and push if the video changed
